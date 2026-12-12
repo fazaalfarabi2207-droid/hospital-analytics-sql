@@ -5,9 +5,30 @@ The project answers the questions a healthcare data analyst is asked: who uses t
 
 **Author:** Faza Al-Farabi, Statistics, Universitas Syiah Kuala · fazaalfarabi2207@gmail.com · [LinkedIn](https://www.linkedin.com/in/faza-al-farabi-4537a4393)
 
-**Tools:** Microsoft SQL Server 2017+ · SQL Server Management Studio (SSMS) · T-SQL
+**Tools:** Microsoft SQL Server 2017+ · SQL Server Management Studio (SSMS) · T-SQL · Apache ECharts (dashboard)
 
 ---
+
+## Interactive dashboard
+
+**[Open the live dashboard →](https://fazaalfarabi2207-droid.github.io/hospital-analytics-sql/)**
+
+[![Hospital dashboard](images/dashboard/dashboard_cost.png)](https://fazaalfarabi2207-droid.github.io/hospital-analytics-sql/)
+
+Three pages built on the project's reporting views: **Cost & coverage** (covered vs uncovered cost by payer, who carries the cost, cost by year, mean vs median claim, top reasons for care), **Utilization** (encounters by class and year, age groups, care mix by age, costliest procedures) and **Patients & readmissions** (cost by patient decile, 30-day readmission rate by year, readmission concentration, deaths per year). Filter by years, encounter class, payer type and age group, switch any card between chart and table, and use light or dark mode. Every card subtitle is recalculated for the current filter.
+
+<details>
+<summary>More screenshots</summary>
+
+![Utilization](images/dashboard/dashboard_util.png)
+
+![Patients & readmissions](images/dashboard/dashboard_patients.png)
+
+![Dark mode](images/dashboard/dashboard_cost_dark.png)
+
+</details>
+
+The dashboard is a static page in [`docs/`](docs/index.html) (HTML, CSS and [Apache ECharts](https://echarts.apache.org/)), published with GitHub Pages. Its data file holds pre-aggregated tables built with the same definitions as the reporting views in `sql/06`, so every headline number matches the SQL analysis.
 
 ## Business questions
 
@@ -42,7 +63,7 @@ Of 1,135 inpatient discharges, **409 (36.0%)** were followed by a new admission 
 ![Readmission rate](images/readmission_rate.png)
 
 **5. Older patients dominate utilization; pregnancy dominates cost by condition.**
-Patients aged 80+ account for **49.6%** of encounters and 42% of claim cost. Among recorded reasons, normal pregnancy is the most expensive condition: **$20.9M** across 95 patients, 64% of it uncovered. COVID-19 and sepsis encounters are rare but very costly ($47k and $161k per encounter on average).
+Patients aged 80+ account for **49.5%** of encounters and 42% of claim cost. Among recorded reasons, normal pregnancy is the most expensive condition: **$20.9M** across 95 patients, 64% of it uncovered. COVID-19 and sepsis encounters are rare but very costly ($47k and $161k per encounter on average).
 
 **6. Utilization is stable, with two explained spikes.**
 Yearly encounters settled at about 2,200–2,500. February 2014 had 850 extra ambulatory procedure visits in a single month. In 2021, **1,001 vaccination visits** pushed outpatient encounters to 40% of the year's total. The data does not name the vaccine, but the timing matches the COVID-19 vaccination campaign. Ambulatory care is the largest class (45% of encounters, 36% of cost). Urgent care is only 13% of visits but **23% of cost**, because a small number of very expensive cases lifts its average claim to $6,369, while its median is only $143.
@@ -168,9 +189,12 @@ hospital-analytics-sql/
 ├── HOW_TO_RUN.md              step-by-step guide (Bahasa Indonesia)
 ├── sql/                       00 → 10, run in order
 ├── docs/
+│   ├── index.html             interactive dashboard (GitHub Pages)
+│   ├── assets/                dashboard code, styles and pre-aggregated data
+│   ├── preview.png            link-preview image
 │   ├── data_dictionary.md
 │   └── data_quality_report.md
-├── images/                    charts used in this README
+├── images/                    charts used in this README (dashboard/ = dashboard screenshots)
 └── data/README.md             where to download the CSV files (not committed)
 ```
 
